@@ -1,71 +1,70 @@
-# Digital House Tax System
+# House Tax
 
-**House Tax Collection Through Digital Media** is a VTU minor-project prototype exploring how residents and municipal administrators could use a clear digital workflow for property tax information and service requests.
+A considered digital home for property tax records, assessments, and civic support. The interface is a student-built civic-service prototype, not an official municipal portal.
 
-The current build is a frontend demonstration. It uses clearly labeled sample records; it is not an official government service and does not collect payments.
+## What works
 
-## Walk through the prototype
+- Original procedural Three.js house scene, motion-aware reveals, responsive navigation, and INR estimate calculator.
+- Supabase email registration, sign-in, password reset, and role-based portal access.
+- Database-backed property, assessment, payment-history, and complaint workflows protected by row-level security.
+- Indian rupee formatting using `Intl.NumberFormat('en-IN', { currency: 'INR' })`.
+- Demo payment intents only. No payment gateway is connected, money is never collected, and an intent never marks tax as paid.
+- Empty states are shown when real records are unavailable; the portal does not substitute sample records for a resident's data.
 
-1. Start the local server using the steps below.
-2. Open `http://localhost:8000/`.
-3. Choose **Explore Citizen Demo** to review sample property details, tax status, payment history, and complaints.
-4. Return to the home page and choose **Open admin demo** to review the sample administration dashboard and management screens.
-5. Use the sun/moon control to switch themes.
+The Supabase database migrations must be applied before authentication and record workflows can operate.
 
-Demo access is temporary for the current browser session. It is not real authentication or authorization.
+## Technology
 
-## Project structure
+- React, TypeScript, Vite, and Tailwind CSS
+- Three.js for the original procedural 3D model
+- Framer Motion, GSAP/ScrollTrigger, and Lenis for restrained, reduced-motion-aware transitions
+- Supabase Auth and Postgres Row Level Security
 
-- `index.html` — home page
-- `login.html` — sign in page
-- `register.html` — registration page
-- `citizen-dashboard.html` — resident dashboard
-- `property-details.html` — property summary and payment details
-- `payment-history.html` — payment records and search
-- `admin-dashboard.html` — admin summary dashboard
-- `manage-properties.html` — property management screen
-- `manage-tax.html` — tax assessment management screen
-- `complaints.html` — complaint submission and ticket list
-- `css/` — styling files
-- `js/` — JavaScript logic and demo data
-- `assets/vendor/` — local Bootstrap, Bootstrap Icons, and Chart.js files used by the prototype
-- `supabase/migrations/` — PostgreSQL schema, access policies, and trusted database functions
-- `supabase/tests/security.sql` — SQL checks for citizen, officer, and administrator access boundaries
+## Run locally
 
-## How to run locally
+1. Install Node.js 20 or newer.
+2. Install dependencies:
 
-1. Open the project folder in VS Code.
-2. Open the integrated terminal.
-3. Run this command:
+   ```powershell
+   npm install
+   ```
 
-```bash
-python -m http.server 8000
+3. Copy `.env.example` to `.env.local`, then set the Supabase project URL and **publishable** key:
+
+   ```text
+   VITE_SUPABASE_URL=https://your-project.supabase.co
+   VITE_SUPABASE_PUBLISHABLE_KEY=your-publishable-key
+   ```
+
+4. Start the development server:
+
+   ```powershell
+   npm run dev
+   ```
+
+5. Open `http://localhost:5173`.
+
+Build and preview the production bundle:
+
+```powershell
+npm run build
+npm run preview
 ```
 
-4. Open this URL in your browser:
+## Set up Supabase
 
-```text
-http://localhost:8000/
-```
+1. Create a Supabase project.
+2. In **SQL Editor**, run the files in `supabase/migrations/` in filename order:
+   - `20261031000000_schema.sql`
+   - `20261031000100_security_and_functions.sql`
+3. Enable Email under **Authentication → Providers**.
+4. Under **Authentication → URL Configuration**, set the site URL to your deployed site and add these redirect URLs:
+   - `http://localhost:5173/**`
+   - `https://house-tax-collection-system-mowz.vercel.app/**`
+5. Check the home-page service indicator. It should report Supabase reachable after the schema is installed. Sign in to verify authenticated, row-level-secured access.
+6. `supabase/tests/security.sql` is for a development database only; it creates temporary test users in a transaction.
 
-## Important notes
-
-- The project uses demo data only.
-- Supabase is not connected yet. The SQL migrations define the database and controls, but must be applied to a Supabase project before the frontend can use them.
-- Payment actions and registration are simulations. No money is charged and no account or record is saved to a real database.
-- Demo sign-in uses browser storage only. It must not be used as production authentication.
-- This is a frontend learning project, not an officially authorized government portal.
-
-## Database setup (Phase 2)
-
-1. Create a Supabase project and open **SQL Editor**.
-2. Run the files in `supabase/migrations/` in filename order.
-3. Use `supabase/tests/security.sql` in the Supabase SQL Editor to check the row-level access boundaries. Run it only in a development project because it creates temporary test users inside a transaction.
-4. Do not configure frontend authentication yet. That integration is a separate phase and requires the project's URL and publishable key.
-
-The initial assessment formula is `round(assessment_value * tax_rate / 100, 2)`. `tax_rate` is a percentage stored on each property. This is a configurable teaching example, not an official municipal formula; replace it with the rules provided by the relevant local authority before real use.
-
-Public registration always creates a `citizen` profile. To establish the first administrator, first register and verify the intended account, then use the Supabase SQL Editor (which runs with database-owner privileges) to promote that exact Auth user:
+Public registration creates a citizen profile. To establish the first administrator, register and verify the intended account, then promote that exact user from the Supabase SQL Editor:
 
 ```sql
 update public.profiles
@@ -76,11 +75,21 @@ where id = (
 );
 ```
 
-Confirm exactly one row was updated. Keep administrator assignment limited to trusted project owners. Once an administrator exists, role and ward changes must go through the database functions; never add a service-role key to the browser.
+Confirm exactly one row was updated. Do not expose a service-role key in the browser or store it in this repository. Role and ward changes for other users must use the audited database functions.
 
-## Suggested project explanation
+## Deploy to Vercel
 
-- **Problem:** Residents may find it difficult to locate tax dues, payment records, and service support.
-- **Proposed solution:** A responsive citizen portal and an administrative view for sample property and assessment records.
-- **Current scope:** Frontend navigation, demo data, filtering, charts, theme switching, and simulated flows.
-- **Future work:** Supabase Auth, database tables with Row Level Security, verified payment-gateway callbacks, receipt generation, and production security testing.
+The `vercel.json` rewrite supports the app's client-side routes. In the Vercel project settings:
+
+1. Set the framework preset to **Vite** and the build command to `npm run build`.
+2. Set the output directory to `dist`.
+3. Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` to the required deployment environments.
+4. Redeploy after setting environment variables; Vite embeds these public values during the build.
+
+Only the publishable key belongs in frontend configuration. Supabase Row Level Security is the access-control boundary.
+
+## Tax and payments
+
+The calculator is an illustration, not an official tax quote. Its example percentage must not be used as a municipal tax rule. Configure the rates and assessment formula supplied by the relevant authority before operational use.
+
+The payment workflow can create a database-backed demo intent for testing. A trusted payment-provider callback and server-side verifier are required before actual payments or successful payment records can be supported.

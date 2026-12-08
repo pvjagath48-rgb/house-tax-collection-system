@@ -5,6 +5,12 @@ Thumbs.db
 # Editor settings
 .vscode/
 
+# Build output and dependencies
+node_modules/
+dist/
+.vite/
+coverage/
+
 # Local temporary files
 *.log
 
