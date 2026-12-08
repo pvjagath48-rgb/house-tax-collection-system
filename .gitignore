@@ -1,0 +1,14 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor settings
+.vscode/
+
+# Local temporary files
+*.log
+
+# Local Supabase credentials
+.env
+.env.*
+!.env.example

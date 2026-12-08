@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Payment History | Digital House Tax</title>
+    <link
+      rel="stylesheet"
+      href="assets/vendor/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="assets/vendor/bootstrap-icons.min.css"
+    />
+    <link rel="stylesheet" href="css/dashboard.css" />
+  </head>
+  <body data-page="payment-history">
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand-box">
+          <div class="brand-mark"><i class="bi bi-building"></i></div>
+          <div>
+            <strong>Digital House Tax</strong>
+            <small>Citizen Portal</small>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="citizen-dashboard.html"><i class="bi bi-grid"></i> Dashboard</a>
+          <a href="property-details.html?id=PT-1045"><i class="bi bi-house-door"></i> Property Details</a>
+          <a class="active" href="payment-history.html"><i class="bi bi-receipt"></i> Payment History</a>
+          <a href="complaints.html"><i class="bi bi-chat-left-text"></i> Complaints</a>
+          <a href="index.html"><i class="bi bi-box-arrow-left"></i> Home</a>
+        </nav>
+      </aside>
+
+      <main class="content-panel">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Records</p>
+            <h1>Payment History</h1>
+          </div>
+          <button type="button" class="btn btn-outline-secondary theme-toggle" data-theme-toggle aria-label="Toggle theme">
+            <i class="theme-toggle-icon bi bi-sun-fill"></i>
+          </button>
+        </header>
+
+        <section class="panel">
+          <div class="panel-header filter-header">
+            <div>
+              <h3>Transaction Records</h3>
+              <p>Search and filter your payment history</p>
+            </div>
+            <div class="toolbar">
+              <input id="paymentSearch" type="text" placeholder="Search by transaction or property ID" />
+              <select id="paymentStatusFilter" class="form-select">
+                <option value="All">All statuses</option>
+                <option value="Verified">Verified</option>
+                <option value="Pending">Pending</option>
+                <option value="Failed">Failed</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Transaction ID</th>
+                  <th>Property ID</th>
+                  <th>Financial Year</th>
+                  <th>Payment Date</th>
+                  <th>Amount</th>
+                  <th>Method</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="paymentHistoryTable"></tbody>
+            </table>
+          </div>
+
+          <div id="emptyPaymentState" class="empty-state hidden">
+            <i class="bi bi-receipt"></i>
+            <h4>No payment records found</h4>
+            <p>Try a different search term or filter.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/payment-history.js"></script>
+  </body>
+</html>

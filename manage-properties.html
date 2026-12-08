@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manage Properties | Digital House Tax</title>
+    <link rel="stylesheet" href="assets/vendor/bootstrap.min.css" />
+    <link rel="stylesheet" href="assets/vendor/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+  </head>
+  <body data-page="manage-properties">
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand-box">
+          <div class="brand-mark"><i class="bi bi-building"></i></div>
+          <div>
+            <strong>Digital House Tax</strong>
+            <small>Admin Portal</small>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="admin-dashboard.html"><i class="bi bi-speedometer2"></i> Dashboard</a>
+          <a class="active" href="manage-properties.html"><i class="bi bi-house-door"></i> Manage Properties</a>
+          <a href="manage-tax.html"><i class="bi bi-cash-stack"></i> Manage Tax</a>
+          <a href="complaints.html"><i class="bi bi-chat-left-text"></i> Complaints</a>
+        </nav>
+      </aside>
+
+      <main class="content-panel">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Records</p>
+            <h1>Manage Properties</h1>
+          </div>
+          <button type="button" class="btn btn-outline-secondary theme-toggle" data-theme-toggle aria-label="Toggle theme">
+            <i class="theme-toggle-icon bi bi-sun-fill"></i>
+          </button>
+        </header>
+
+        <section class="panel">
+          <div class="panel-header filter-header">
+            <div>
+              <h3>Property Directory</h3>
+              <p>Search and review civic property data</p>
+            </div>
+            <div class="toolbar">
+              <input id="propertySearchInput" type="text" placeholder="Search by property ID or owner" />
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Property ID</th>
+                  <th>Owner</th>
+                  <th>Address</th>
+                  <th>Type</th>
+                  <th>Area</th>
+                  <th>Annual Tax</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="adminPropertyTable"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="content-grid two-columns admin-form-grid">
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Add Property</h3>
+            </div>
+            <form id="addPropertyForm" class="stack-form" novalidate>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label>Property ID</label>
+                  <input type="text" id="newPropertyId" placeholder="e.g. PT-1212" required />
+                </div>
+                <div class="col-md-6">
+                  <label>Owner</label>
+                  <input type="text" id="newOwner" placeholder="Owner name" required />
+                </div>
+              </div>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label>Property type</label>
+                  <input type="text" id="newPropertyType" placeholder="Apartment / House / Shop" required />
+                </div>
+                <div class="col-md-6">
+                  <label>Area (sq. ft.)</label>
+                  <input type="number" id="newArea" min="1" placeholder="1200" required />
+                </div>
+              </div>
+              <div>
+                <label>Address</label>
+                <textarea id="newAddress" rows="3" placeholder="Street, locality, city" required></textarea>
+              </div>
+              <div>
+                <label>Annual tax</label>
+                <input type="number" id="newAnnualTax" min="1000" placeholder="18000" required />
+              </div>
+              <div class="demo-note">Demo mode: this page stores changes only in browser memory and does not connect to a live database.</div>
+              <button type="submit" class="btn btn-primary">Add Property</button>
+              <div id="propertyFormMessage" class="form-message" aria-live="polite"></div>
+            </form>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Edit Property</h3>
+            </div>
+            <form id="editPropertyForm" class="stack-form" novalidate>
+              <div>
+                <label>Property ID</label>
+                <input type="text" id="editPropertyId" readonly />
+              </div>
+              <div>
+                <label>Owner</label>
+                <input type="text" id="editOwner" required />
+              </div>
+              <div>
+                <label>Address</label>
+                <textarea id="editAddress" rows="3" required></textarea>
+              </div>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label>Property type</label>
+                  <input type="text" id="editPropertyType" required />
+                </div>
+                <div class="col-md-6">
+                  <label>Area (sq. ft.)</label>
+                  <input type="number" id="editArea" required />
+                </div>
+              </div>
+              <div>
+                <label>Annual tax</label>
+                <input type="number" id="editAnnualTax" required />
+              </div>
+              <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+                <button type="button" id="cancelEditBtn" class="btn btn-outline-secondary">Cancel</button>
+              </div>
+              <div id="editPropertyMessage" class="form-message" aria-live="polite"></div>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/manage-properties.js"></script>
+  </body>
+</html>

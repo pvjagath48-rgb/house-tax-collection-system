@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Citizen Dashboard | Digital House Tax</title>
+    <link
+      rel="stylesheet"
+      href="assets/vendor/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="assets/vendor/bootstrap-icons.min.css"
+    />
+    <link rel="stylesheet" href="css/dashboard.css" />
+  </head>
+  <body data-page="citizen-dashboard">
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand-box">
+          <div class="brand-mark"><i class="bi bi-building"></i></div>
+          <div>
+            <strong>Digital House Tax</strong>
+            <small>Citizen Portal</small>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a class="active" href="citizen-dashboard.html"><i class="bi bi-grid"></i> Dashboard</a>
+          <a href="property-details.html?id=PT-1045"><i class="bi bi-house-door"></i> Property Details</a>
+          <a href="payment-history.html"><i class="bi bi-receipt"></i> Payment History</a>
+          <a href="complaints.html"><i class="bi bi-chat-left-text"></i> Complaints</a>
+          <a href="index.html"><i class="bi bi-box-arrow-left"></i> Home</a>
+        </nav>
+      </aside>
+
+      <main class="content-panel">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Overview</p>
+            <h1>Citizen Dashboard</h1>
+          </div>
+          <div class="topbar-actions">
+            <button type="button" class="btn btn-outline-secondary theme-toggle" data-theme-toggle aria-label="Toggle theme">
+              <i class="theme-toggle-icon bi bi-sun-fill"></i>
+            </button>
+            <div class="search-mini">
+              <i class="bi bi-search"></i>
+              <input type="text" id="headerSearch" placeholder="Search by property ID" />
+            </div>
+            <div class="profile-menu">
+              <span class="avatar">AS</span>
+              <div>
+                <strong>Asha Sharma</strong>
+                <small>Resident</small>
+              </div>
+            </div>
+            <button class="btn btn-outline-danger btn-sm" id="logoutBtn" type="button">Logout</button>
+          </div>
+        </header>
+
+        <section class="welcome-banner">
+          <div>
+            <p class="eyebrow">Welcome back</p>
+            <h2>Hello, Asha</h2>
+            <p>Your tax summary is ready. Sample data is shown until the database is connected.</p>
+          </div>
+          <button class="btn btn-primary" type="button">Pay Tax</button>
+        </section>
+
+        <section class="summary-grid">
+          <article class="summary-card">
+            <span class="label">Total Properties</span>
+            <strong id="totalProperties">0</strong>
+            <small>Active records</small>
+          </article>
+          <article class="summary-card">
+            <span class="label">Total Tax Due</span>
+            <strong id="totalTaxDue">₹ 0</strong>
+            <small>Current assessment</small>
+          </article>
+          <article class="summary-card">
+            <span class="label">Amount Paid</span>
+            <strong id="amountPaid">₹ 0</strong>
+            <small>Verified payments</small>
+          </article>
+          <article class="summary-card">
+            <span class="label">Pending Tax</span>
+            <strong id="pendingTax">₹ 0</strong>
+            <small>Outstanding balance</small>
+          </article>
+        </section>
+
+        <section class="content-grid two-columns">
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Property Search</h3>
+            </div>
+            <div class="search-box">
+              <input id="propertySearchInput" type="text" placeholder="Property ID, e.g. PT-1045" />
+              <button id="propertySearchBtn" class="btn btn-primary" type="button">Search</button>
+            </div>
+            <div class="demo-note">Demo data only — this page is not connected to Supabase.</div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Financial Year</h3>
+            </div>
+            <select id="yearFilter" class="form-select">
+              <option value="2025-26">2025-26</option>
+              <option value="2024-25">2024-25</option>
+              <option value="2023-24">2023-24</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h3>Your Properties</h3>
+              <p>Recent records and payment status</p>
+            </div>
+            <a href="property-details.html?id=PT-1045" class="btn btn-outline-primary btn-sm">View details</a>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Property ID</th>
+                  <th>Address</th>
+                  <th>Tax Due</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="citizenPropertyTable"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="content-grid two-columns">
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Payment Trend</h3>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="citizenTrendChart" height="210"></canvas>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Recent Payment Activity</h3>
+            </div>
+            <ul class="activity-list" id="recentPaymentsList"></ul>
+          </div>
+        </section>
+
+        <section class="content-grid two-columns">
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Quick Actions</h3>
+            </div>
+            <div class="action-group">
+              <a href="property-details.html?id=PT-1045" class="action-btn"><i class="bi bi-house-door"></i> View property</a>
+              <a href="payment-history.html" class="action-btn"><i class="bi bi-receipt"></i> Payment history</a>
+              <a href="complaints.html" class="action-btn"><i class="bi bi-chat-left-text"></i> Raise complaint</a>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Notifications</h3>
+            </div>
+            <div class="notification-box">
+              <div class="notification-item success">
+                <i class="bi bi-check-circle"></i>
+                <div>
+                  <strong>Payment verified</strong>
+                  <span>₹ 12,000 received for 2024-25</span>
+                </div>
+              </div>
+              <div class="notification-item warning">
+                <i class="bi bi-clock-history"></i>
+                <div>
+                  <strong>Due soon</strong>
+                  <span>Property PT-1089 is due by 25 Dec</span>
+                </div>
+              </div>
+              <div class="notification-item info">
+                <i class="bi bi-info-circle"></i>
+                <div>
+                  <strong>Demo mode</strong>
+                  <span>No live database updates are active</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="assets/vendor/chart.umd.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/citizen-dashboard.js"></script>
+  </body>
+</html>
